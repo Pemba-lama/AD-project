@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AD Airlines</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #eef3f9;
+    color: #1a1a1a;
+}
+
+/* Navbar */
+.navbar {
+    background: #0a2a63;
+    color: #fff;
+    padding: 14px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navbar .logo {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+
+.nav-links a:hover, 
+.nav-links .active {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #98c9ff;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 50px 10px;
+}
+
+.hero h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 15px;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+.card {
+    width: 90%;
+    max-width: 550px;
+    background: #fff;
+    padding: 25px;
+    border-radius: 14px;
+    margin: auto;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    text-align: left; 
+}
+
+.card label {
+    font-weight: 500;
+    margin-bottom: 5px;
+    margin-top: 15px;
+    display: block;
+    color: #0a2a63; 
+}
+
+/* Input/Select/Textarea Base Styling */
+.card input:not([type="date"]), .card select, .card textarea {
+    width: 100%;
+    padding: 12px;
+    font-size: 15px;
+    border: 1px solid #cbd6e1;
+    border-radius: 8px;
+    outline: none;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.card input:focus, .card select:focus, .card textarea:focus {
+    border-color: #005be3;
+    box-shadow: 0 0 0 3px rgba(0, 91, 227, 0.2);
+}
+
+.date-row {
+    display:flex;
+    gap:8px;
+    align-items:center;
+}
+
+.icon-btn {
+    background: #0a2a63;
+    color: white;
+    border: none;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    flex-shrink: 0; 
+    transition: background 0.3s;
+}
+.icon-btn:hover {
+    background: #005be3;
+}
+
+.calendar-popup {
+    position: absolute;
+    background: #fff;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    border-radius: 8px;
+    padding: 10px;
+    margin-top: 8px;
+    z-index: 50;
+    width: 260px;
+}
+
+.cal-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+.cal-title { font-weight:600; }
+.cal-nav { background:#eef3f9; border:none; padding:6px 8px; border-radius:6px; cursor:pointer; }
+.cal-weekdays { display:grid; grid-template-columns:repeat(7,1fr); font-size:12px; color:#555; margin-bottom:6px; text-align:center; }
+.cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
+.cal-cell { text-align:center; padding:6px 4px; border-radius:6px; }
+.cal-cell.day { background:transparent; border:none; cursor:pointer; font-weight: 500; }
+.cal-cell.day:hover { background:#d4e6ff; color: #0a2a63; }
+.cal-cell.empty { visibility:hidden; }
+
+
+/* Button - Primary styles */
+.track-btn {
+    width: 100%;
+    padding: 12px;
+    background: #0a2a63;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    margin-top: 25px; /* Added spacing */
+    box-shadow: 0 4px 10px rgba(10, 42, 99, 0.3);
+    transition: background 0.3s, box-shadow 0.3s, transform 0.1s;
+}
+
+.track-btn:hover {
+    background: #005be3;
+    box-shadow: 0 6px 15px rgba(0, 91, 227, 0.4);
+    transform: translateY(-1px);
+}
+
+.primary-btn {
+   
+    background: #005be3; 
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background 0.3s, box-shadow 0.3s, transform 0.1s;
+    box-shadow: 0 4px 10px rgba(0, 91, 227, 0.3);
+}
+
+.primary-btn:hover {
+    background: #0a2a63;
+    box-shadow: 0 6px 15px rgba(10, 42, 99, 0.4);
+    transform: translateY(-1px);
+}
+
+.plane-icon {
+    animation: fly 1.5s linear infinite;
+}
+
+@keyframes fly {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(8px); }
+    100% { transform: translateX(0); }
+}
+
+/* Results */
+.results-box {
+    margin-top: 20px;
+    background: #f9fcff;
+    padding: 20px;
+    border-left: 4px solid #0a2a63;
+    border-radius: 8px;
+    animation: fadeIn .4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hidden {
+    display: none !important;
+}
+
+.details-grid {
+    margin-top: 15px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.details-grid strong {
+    color: #333;
+}
+
+.details-grid span {
+    color: #0052a0;
+    font-weight: 500;
+}
+
+.error {
+    color: #d9534f;
+    margin-top: 10px;
+    font-weight: 500;
+}
+
+.booking-form-advanced {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+    margin-top: 10px;
+}
+
+.booking-full-width {
+    grid-column: 1 / -1; 
+}
+
+.booking-form-advanced input[type="date"] {
+    appearance: none;
+    -webkit-appearance: none;
+    background: white;
+    padding: 12px;
+    font-size: 15px;
+    border: 1px solid #cbd6e1;
+    border-radius: 8px;
+    outline: none;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+    cursor: pointer;
+}
+
+.info-support {
+    margin-top: 20px;
+    color: #003c7a;
+}
+.info-support p {
+    margin: 10px 0;
+    font-size: 16px;
+}
+.info-support span {
+    font-weight: 600;
+}
+
+/* Footer */
+footer {
+    margin-top: 55px;
+    padding: 15px;
+    text-align: center;
+    background: #0a2a63;
+    color: #fff;
+    font-size: 14px;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 680px) {
+    .nav-links {
+        gap: 10px;
+        padding: 0 5px;
+    }
+    .hero h1 {
+        font-size: 26px;
+    }
+    .details-grid {
+        grid-template-columns: 1fr;
+    }
+    .features {
+        flex-direction: column;
+        align-items: center;
+    }
+    /* Stack Booking Form on small screens */
+    .booking-form-advanced {
+        grid-template-columns: 1fr;
+        gap: 0; /* Reduce gap when stacked */
+    }
+    .booking-form-advanced label {
+        margin-top: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">✈ AD Airlines</div>
+    <ul class="nav-links">
+        <li><a class="nav-link-item active" href="#home">Home</a></li>
+        <li><a class="nav-link-item" href="#book">Book Ticket</a></li>
+        <li><a class="nav-link-item" href="#support">Support</a></li>
+    </ul>
+</header>
+
+<!-- HOME PAGE CONTENT (from airline.html) -->
+<div id="home" class="page-content">
+    <section class="hero">
+        <h1>Track Your Flight</h1>
+        <p>Enter your 6-character ticket or flight reference number</p>
+
+        <div class="card">
+            <label for="ticketNumber">Flight / Ticket Number</label>
+            <input type="text" id="ticketNumber" placeholder="e.g. SQ82B7">
+
+            <button id="airlineTrackBtn" onclick="trackFlight()" class="track-btn">
+                <span>Track Flight</span>
+                <i class="plane-icon">✈</i>
+            </button>
+
+            <p id="errorMsg" class="error"></p>
+
+            <div id="results" class="results-box hidden">
+                <h3>Flight Summary</h3>
+
+                <div class="details-grid">
+                    <div>
+                        <strong>Flight Number:</strong>
+                        <span id="resultNumber">--</span>
+                    </div>
+
+                    <div>
+                        <strong>Status:</strong>
+                        <span id="resultStatus">--</span>
+                    </div>
+
+                    <div>
+                        <strong>Origin:</strong>
+                        <span id="resultOrigin">--</span>
+                    </div>
+
+                    <div>
+                        <strong>Destination:</strong>
+                        <span id="resultDestination">--</span>
+                    </div>
+
+                    <div>
+                        <strong>Departure:</strong>
+                        <span id="resultDeparture">--</span>
+                    </div>
+
+                    <div>
+                        <strong>Aircraft:</strong>
+                        <span id="resultAircraft">--</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="hero">
+        <h1>Welcome to AD Airlines</h1>
+        <p>Fast. Reliable. Worldwide Flight Network ✈</p>
+        <!-- Updated to use JS function for navigation -->
+        <button onclick="showPage('#book')" class="primary-btn">Book Your Flight</button>
+    </section>
+
+    <section class="features">
+        <div class="feature-box card">
+            <h3>🌍 120+ Global Destinations</h3>
+            <p>Connecting people around the world.</p>
+        </div>
+        <div class="feature-box card">
+            <h3>🕒 On Time Guarantee</h3>
+            <p>We value your time like no other.</p>
+        </div>
+        <div class="feature-box card">
+            <h3>💺 Best Travel Comfort</h3>
+            <p>Experience world-class hospitality</p>
+        </div>
+    </section>
+</div>
+
+<!-- BOOK TICKET PAGE CONTENT (from book.html) -->
+<div id="book" class="page-content hidden">
+    <section class="hero">
+        <h1>Book Your Flight</h1>
+        <p>Choose your destination and travel details</p>
+
+        <div class="card">
+            
+            <div class="booking-form-advanced">
+                <!-- Row 1: Name (Full Width) -->
+                <div class="booking-full-width">
+                    <label for="bookName">Name</label>
+                    <input type="text" id="bookName" placeholder="Your full name">
+                </div>
+                
+                <!-- Row 2: From / To -->
+                <div>
+                    <label for="bookFrom">From (Origin)</label>
+                    <input type="text" id="bookFrom" placeholder="e.g. JFK">
+                </div>
+                
+                <div>
+                    <label for="bookTo">To (Destination)</label>
+                    <input type="text" id="bookTo" placeholder="e.g. DXB">
+                </div>
+
+                <!-- Row 3: Date / Passengers -->
+                <div>
+                    <label for="bookDate">Departure Date</label>
+                    <div class="date-row">
+                        <input type="date" id="bookDate" style="flex-grow: 1;">
+                        <button id="calendarBtn" class="icon-btn">📅</button>
+                        <div id="calendarPopup" class="calendar-popup hidden" aria-hidden="true"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="bookPassengers">Passengers</label>
+                    <select id="bookPassengers">
+                        <option>1 Passenger</option>
+                        <option>2 Passengers</option>
+                        <option>3 Passengers</option>
+                        <option>4+ Passengers</option>
+                    </select>
+                </div>
+                
+                <!-- Row 4: Class (Full Width) -->
+                <div class="booking-full-width">
+                    <label for="bookClass">Travel Class</label>
+                    <select id="bookClass">
+                        <option>Economy</option>
+                        <option>Business</option>
+                        <option>First Class</option>
+                    </select>
+                </div>
+                
+                <!-- Row 5: Button (Full Width) -->
+                <div class="booking-full-width">
+                    <button id="bookBtn" class="track-btn">Search Flights 🔍</button>
+                </div>
+
+            </div>
+            <p id="bookMsg" class="error" style="margin-top:12px"></p>
+        </div>
+    </section>
+</div>
+
+<!-- SUPPORT PAGE CONTENT (from support.html) -->
+<div id="support" class="page-content hidden">
+    <section class="hero">
+        <h1>Customer Support</h1>
+        <p>We are here to help you 24/7</p>
+
+        <div class="card">
+            <label for="supportEmail">Your Email</label>
+            <input type="email" id="supportEmail" placeholder="you@example.com">
+
+            <label for="supportMessage">Message</label>
+            <textarea id="supportMessage" rows="4" placeholder="Describe your issue..."></textarea>
+
+            <button class="track-btn">Submit Request 📩</button>
+        </div>
+
+        <div class="info-support">
+            <p>📞 Telephone: <span>+977 9709956***</span></p>
+            <p>📧 Email: <span>support@ad.com</span></p>
+        </div>
+    </section>
+</div>
+
+<footer>© 2025 AD Airlines — All Rights Reserved</footer>
+
+<!-- MERGED JAVASCRIPT BLOCK -->
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+    // --- 1. SINGLE-PAGE NAVIGATION LOGIC ---
+    const navLinks = document.querySelectorAll('.nav-link-item');
+    const pageSections = document.querySelectorAll('.page-content');
+
+    // Function to show a specific page and update the active nav link
+    window.showPage = function(targetId) {
+        // Hide all page sections
+        pageSections.forEach(section => {
+            section.classList.add('hidden');
+        });
+
+        // Show the target section
+        const targetSection = document.querySelector(targetId);
+        if (targetSection) {
+            targetSection.classList.remove('hidden');
+            window.scrollTo(0, 0); // Scroll to top of the new page
+        }
+
+        // Update active link in navbar
+        navLinks.forEach(link => link.classList.remove('active'));
+        const activeLink = document.querySelector(`.nav-link-item[href="${targetId}"]`);
+        if (activeLink) {
+            activeLink.classList.add('active');
+        }
+    }
+
+    // Set up click listeners for navigation links
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            const targetId = link.getAttribute('href');
+            if (targetId.startsWith('#')) {
+                e.preventDefault();
+                showPage(targetId);
+            }
+        });
+    });
+
+    // Handle initial load based on URL hash or default to #home
+    const initialHash = window.location.hash || '#home';
+    showPage(initialHash);
+
+
+    // --- 2. INTERACTIVE.JS CONTENT (MOCK FUNCTIONS AND CALENDAR) ---
+
+    // trackFlight used by inline onclick in airline.html
+    window.trackFlight = function(){
+      const ticketEl = document.getElementById('ticketNumber');
+      const error = document.getElementById('errorMsg');
+      const results = document.getElementById('results');
+      const ticket = ticketEl ? ticketEl.value.trim() : '';
+      if(!ticket || ticket.length < 3){
+        if(error) error.textContent = 'Please enter a valid code (min 3 chars).';
+        if(results) results.classList.add('hidden');
+        return;
+      }
+      if(error) error.textContent = '';
+
+      // show temporary loading state on the button
+      const btn = document.getElementById('airlineTrackBtn') || document.querySelector('button[onclick="trackFlight()"]');
+      const originalHtml = btn ? btn.innerHTML : null;
+      if(btn){ btn.disabled = true; btn.innerHTML = '<span>Checking...</span> <i class="plane-icon">✈</i>'; }
+
+      // simulate network work then populate results
+      setTimeout(function(){
+        if(btn){ btn.disabled = false; if(originalHtml) btn.innerHTML = originalHtml; }
+
+        // fill the results with friendly mock values
+        const up = ticket.toUpperCase();
+        document.getElementById('resultNumber').textContent = up;
+        document.getElementById('resultStatus').textContent = 'On Time';
+        document.getElementById('resultOrigin').textContent = 'JFK — New York';
+        document.getElementById('resultDestination').textContent = 'LHR — London';
+        document.getElementById('resultDeparture').textContent = '09:30 AM';
+        document.getElementById('resultAircraft').textContent = 'Boeing 777-300ER';
+
+        if(results) {
+          results.classList.remove('hidden');
+          // results.scrollIntoView({behavior:'smooth'}); // Keep commented to avoid jumping on initial render if any
+        }
+      }, 700);
+    };
+
+    // Booking mock handler for book.html
+    const bookBtn = document.getElementById('bookBtn');
+    if(bookBtn){
+      bookBtn.addEventListener('click', function(){
+        const name = document.getElementById('bookName')?.value.trim();
+        const from = document.getElementById('bookFrom')?.value.trim();
+        const to = document.getElementById('bookTo')?.value.trim();
+        const date = document.getElementById('bookDate')?.value;
+        const cls = document.getElementById('bookClass')?.value;
+        const msg = document.getElementById('bookMsg');
+
+        if(!name || !from || !to || !date){
+          if(msg){ msg.textContent = 'Please fill all required fields.'; msg.style.color = '#d9534f'; }
+          return;
+        }
+
+        if(msg){ msg.style.color = '#005be3'; msg.textContent = 'Searching flights...'; }
+        bookBtn.disabled = true;
+        bookBtn.innerHTML = 'Searching... 🔎';
+
+        setTimeout(function(){
+          const ref = 'BK' + Date.now().toString(36).slice(-6).toUpperCase();
+          if(msg) msg.textContent = `Success! Found mock flights. Your search reference is ${ref}.`;
+          bookBtn.disabled = false;
+          bookBtn.innerHTML = 'Search Flights 🔍';
+        }, 900);
+      });
+    }
+
+    // Calendar popup for book.html
+    const calendarBtn = document.getElementById('calendarBtn');
+    const calendarPopup = document.getElementById('calendarPopup');
+    const bookDate = document.getElementById('bookDate');
+
+    if(calendarBtn && calendarPopup && bookDate){
+      let current = new Date();
+      let viewMonth = current.getMonth();
+      let viewYear = current.getFullYear();
+
+      function pad(n){ return n < 10 ? '0'+n : ''+n; }
+      function formatISO(y,m,d){ return `${y}-${pad(m+1)}-${pad(d)}`; }
+
+      function renderCalendar(month, year){
+        calendarPopup.innerHTML = '';
+        const header = document.createElement('div'); header.className = 'cal-header';
+        const prev = document.createElement('button'); prev.className='cal-nav'; prev.textContent='◀';
+        const next = document.createElement('button'); next.className='cal-nav'; next.textContent='▶';
+        const title = document.createElement('div'); title.className='cal-title'; title.textContent = new Date(year,month).toLocaleString(undefined,{month:'long',year:'numeric'});
+        header.appendChild(prev); header.appendChild(title); header.appendChild(next);
+        calendarPopup.appendChild(header);
+
+        const daysRow = document.createElement('div'); daysRow.className='cal-weekdays';
+        ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(d=>{ const el=document.createElement('div'); el.textContent=d; daysRow.appendChild(el); });
+        calendarPopup.appendChild(daysRow);
+
+        const grid = document.createElement('div'); grid.className='cal-grid';
+        const firstDay = new Date(year,month,1).getDay();
+        const daysInMonth = new Date(year, month+1, 0).getDate();
+
+        for(let i=0;i<firstDay;i++){ const cell=document.createElement('div'); cell.className='cal-cell empty'; grid.appendChild(cell); }
+        for(let d=1; d<=daysInMonth; d++){
+          const cell = document.createElement('button'); cell.className='cal-cell day'; cell.textContent = d;
+          cell.addEventListener('click', ()=>{
+            bookDate.value = formatISO(year, month, d);
+            calendarPopup.classList.add('hidden');
+          });
+          grid.appendChild(cell);
+        }
+        calendarPopup.appendChild(grid);
+
+        prev.addEventListener('click', ()=>{ viewMonth--; if(viewMonth<0){ viewMonth=11; viewYear--; } renderCalendar(viewMonth, viewYear); });
+        next.addEventListener('click', ()=>{ viewMonth++; if(viewMonth>11){ viewMonth=0; viewYear++; } renderCalendar(viewMonth, viewYear); });
+      }
+
+      calendarBtn.addEventListener('click', (e)=>{
+        e.stopPropagation();
+        if(calendarPopup.classList.contains('hidden')){
+          // Render calendar for the current month/year
+          current = new Date(bookDate.value || Date.now());
+          viewMonth = current.getMonth();
+          viewYear = current.getFullYear();
+
+          renderCalendar(viewMonth, viewYear);
+          calendarPopup.classList.remove('hidden');
+        } else {
+          calendarPopup.classList.add('hidden');
+        }
+      });
+
+      // close when clicking outside
+      document.addEventListener('click', (e)=>{
+        if(!calendarPopup.contains(e.target) && e.target !== calendarBtn && e.target !== bookDate){
+          calendarPopup.classList.add('hidden');
+        }
+      });
+    }
+});
+</script>
+</body>
+</html>
