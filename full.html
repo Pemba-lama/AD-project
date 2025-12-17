@@ -1,690 +1,1241 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AD Airlines</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: "Poppins", sans-serif;
-}
-
-body {
-    background: #eef3f9;
-    color: #1a1a1a;
-}
-
-/* Navbar */
-.navbar {
-    background: #0a2a63;
-    color: #fff;
-    padding: 14px 8%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.navbar .logo {
-    font-size: 20px;
-    font-weight: 600;
-}
-
-.nav-links {
-    list-style: none;
-    display: flex;
-    gap: 25px;
-}
-
-.nav-links a {
-    color: #fff;
-    text-decoration: none;
-    font-weight: 500;
-    transition: 0.3s;
-    padding: 5px 10px;
-    border-radius: 6px;
-}
-
-.nav-links a:hover, 
-.nav-links .active {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: #98c9ff;
-}
-
-/* Hero Section */
-.hero {
-    text-align: center;
-    padding: 50px 10px;
-}
-
-.hero h1 {
-    font-size: 32px;
-    margin-bottom: 10px;
-}
-
-.hero p {
-    font-size: 15px;
-    margin-bottom: 25px;
-    color: #333;
-}
-
-.card {
-    width: 90%;
-    max-width: 550px;
-    background: #fff;
-    padding: 25px;
-    border-radius: 14px;
-    margin: auto;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
-    text-align: left; 
-}
-
-.card label {
-    font-weight: 500;
-    margin-bottom: 5px;
-    margin-top: 15px;
-    display: block;
-    color: #0a2a63; 
-}
-
-/* Input/Select/Textarea Base Styling */
-.card input:not([type="date"]), .card select, .card textarea {
-    width: 100%;
-    padding: 12px;
-    font-size: 15px;
-    border: 1px solid #cbd6e1;
-    border-radius: 8px;
-    outline: none;
-    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
-    transition: border-color 0.3s, box-shadow 0.3s;
-}
-
-.card input:focus, .card select:focus, .card textarea:focus {
-    border-color: #005be3;
-    box-shadow: 0 0 0 3px rgba(0, 91, 227, 0.2);
-}
-
-.date-row {
-    display:flex;
-    gap:8px;
-    align-items:center;
-}
-
-.icon-btn {
-    background: #0a2a63;
-    color: white;
-    border: none;
-    padding: 10px 12px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 16px;
-    flex-shrink: 0; 
-    transition: background 0.3s;
-}
-.icon-btn:hover {
-    background: #005be3;
-}
-
-.calendar-popup {
-    position: absolute;
-    background: #fff;
-    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
-    border-radius: 8px;
-    padding: 10px;
-    margin-top: 8px;
-    z-index: 50;
-    width: 260px;
-}
-
-.cal-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
-.cal-title { font-weight:600; }
-.cal-nav { background:#eef3f9; border:none; padding:6px 8px; border-radius:6px; cursor:pointer; }
-.cal-weekdays { display:grid; grid-template-columns:repeat(7,1fr); font-size:12px; color:#555; margin-bottom:6px; text-align:center; }
-.cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; }
-.cal-cell { text-align:center; padding:6px 4px; border-radius:6px; }
-.cal-cell.day { background:transparent; border:none; cursor:pointer; font-weight: 500; }
-.cal-cell.day:hover { background:#d4e6ff; color: #0a2a63; }
-.cal-cell.empty { visibility:hidden; }
-
-
-/* Button - Primary styles */
-.track-btn {
-    width: 100%;
-    padding: 12px;
-    background: #0a2a63;
-    color: #fff;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    font-size: 16px;
-    font-weight: 600;
-    margin-top: 25px; /* Added spacing */
-    box-shadow: 0 4px 10px rgba(10, 42, 99, 0.3);
-    transition: background 0.3s, box-shadow 0.3s, transform 0.1s;
-}
-
-.track-btn:hover {
-    background: #005be3;
-    box-shadow: 0 6px 15px rgba(0, 91, 227, 0.4);
-    transform: translateY(-1px);
-}
-
-.primary-btn {
-   
-    background: #005be3; 
-    color: white;
-    border: none;
-    padding: 12px 25px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 16px;
-    font-weight: 600;
-    transition: background 0.3s, box-shadow 0.3s, transform 0.1s;
-    box-shadow: 0 4px 10px rgba(0, 91, 227, 0.3);
-}
-
-.primary-btn:hover {
-    background: #0a2a63;
-    box-shadow: 0 6px 15px rgba(10, 42, 99, 0.4);
-    transform: translateY(-1px);
-}
-
-.plane-icon {
-    animation: fly 1.5s linear infinite;
-}
-
-@keyframes fly {
-    0% { transform: translateX(0); }
-    50% { transform: translateX(8px); }
-    100% { transform: translateX(0); }
-}
-
-/* Results */
-.results-box {
-    margin-top: 20px;
-    background: #f9fcff;
-    padding: 20px;
-    border-left: 4px solid #0a2a63;
-    border-radius: 8px;
-    animation: fadeIn .4s ease;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.hidden {
-    display: none !important;
-}
-
-.details-grid {
-    margin-top: 15px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-}
-
-.details-grid strong {
-    color: #333;
-}
-
-.details-grid span {
-    color: #0052a0;
-    font-weight: 500;
-}
-
-.error {
-    color: #d9534f;
-    margin-top: 10px;
-    font-weight: 500;
-}
-
-.booking-form-advanced {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px 20px;
-    margin-top: 10px;
-}
-
-.booking-full-width {
-    grid-column: 1 / -1; 
-}
-
-.booking-form-advanced input[type="date"] {
-    appearance: none;
-    -webkit-appearance: none;
-    background: white;
-    padding: 12px;
-    font-size: 15px;
-    border: 1px solid #cbd6e1;
-    border-radius: 8px;
-    outline: none;
-    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
-    cursor: pointer;
-}
-
-.info-support {
-    margin-top: 20px;
-    color: #003c7a;
-}
-.info-support p {
-    margin: 10px 0;
-    font-size: 16px;
-}
-.info-support span {
-    font-weight: 600;
-}
-
-/* Footer */
-footer {
-    margin-top: 55px;
-    padding: 15px;
-    text-align: center;
-    background: #0a2a63;
-    color: #fff;
-    font-size: 14px;
-}
-
-/* RESPONSIVE DESIGN */
-@media (max-width: 680px) {
-    .nav-links {
-        gap: 10px;
-        padding: 0 5px;
-    }
-    .hero h1 {
-        font-size: 26px;
-    }
-    .details-grid {
-        grid-template-columns: 1fr;
-    }
-    .features {
-        flex-direction: column;
-        align-items: center;
-    }
-    /* Stack Booking Form on small screens */
-    .booking-form-advanced {
-        grid-template-columns: 1fr;
-        gap: 0; /* Reduce gap when stacked */
-    }
-    .booking-form-advanced label {
-        margin-top: 10px;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<header class="navbar">
-    <div class="logo">✈ AD Airlines</div>
-    <ul class="nav-links">
-        <li><a class="nav-link-item active" href="#home">Home</a></li>
-        <li><a class="nav-link-item" href="#book">Book Ticket</a></li>
-        <li><a class="nav-link-item" href="#support">Support</a></li>
-    </ul>
-</header>
-
-<!-- HOME PAGE CONTENT (from airline.html) -->
-<div id="home" class="page-content">
-    <section class="hero">
-        <h1>Track Your Flight</h1>
-        <p>Enter your 6-character ticket or flight reference number</p>
-
-        <div class="card">
-            <label for="ticketNumber">Flight / Ticket Number</label>
-            <input type="text" id="ticketNumber" placeholder="e.g. SQ82B7">
-
-            <button id="airlineTrackBtn" onclick="trackFlight()" class="track-btn">
-                <span>Track Flight</span>
-                <i class="plane-icon">✈</i>
-            </button>
-
-            <p id="errorMsg" class="error"></p>
-
-            <div id="results" class="results-box hidden">
-                <h3>Flight Summary</h3>
-
-                <div class="details-grid">
-                    <div>
-                        <strong>Flight Number:</strong>
-                        <span id="resultNumber">--</span>
-                    </div>
-
-                    <div>
-                        <strong>Status:</strong>
-                        <span id="resultStatus">--</span>
-                    </div>
-
-                    <div>
-                        <strong>Origin:</strong>
-                        <span id="resultOrigin">--</span>
-                    </div>
-
-                    <div>
-                        <strong>Destination:</strong>
-                        <span id="resultDestination">--</span>
-                    </div>
-
-                    <div>
-                        <strong>Departure:</strong>
-                        <span id="resultDeparture">--</span>
-                    </div>
-
-                    <div>
-                        <strong>Aircraft:</strong>
-                        <span id="resultAircraft">--</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="hero">
-        <h1>Welcome to AD Airlines</h1>
-        <p>Fast. Reliable. Worldwide Flight Network ✈</p>
-        <!-- Updated to use JS function for navigation -->
-        <button onclick="showPage('#book')" class="primary-btn">Book Your Flight</button>
-    </section>
-
-    <section class="features">
-        <div class="feature-box card">
-            <h3>🌍 120+ Global Destinations</h3>
-            <p>Connecting people around the world.</p>
-        </div>
-        <div class="feature-box card">
-            <h3>🕒 On Time Guarantee</h3>
-            <p>We value your time like no other.</p>
-        </div>
-        <div class="feature-box card">
-            <h3>💺 Best Travel Comfort</h3>
-            <p>Experience world-class hospitality</p>
-        </div>
-    </section>
-</div>
-
-<!-- BOOK TICKET PAGE CONTENT (from book.html) -->
-<div id="book" class="page-content hidden">
-    <section class="hero">
-        <h1>Book Your Flight</h1>
-        <p>Choose your destination and travel details</p>
-
-        <div class="card">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AD Travels and Tours</title>
+    <meta name="description" content="Book flights, hotels, and complete travel packages with AD Travels and Tours">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Colors */
+            --primary: #0a2a63;
+            --primary-light: #005be3;
+            --accent: #0ea5a6;
+            --accent-light: #06b6d4;
+            --bg: #f7fbff;
+            --card: #ffffff;
+            --muted: #6b7280;
+            --success: #065f46;
+            --error: #d9534f;
+            --shadow: 0 6px 20px rgba(12, 44, 61, 0.08);
+            --glass: rgba(255, 255, 255, 0.8);
+            --border: #e6eef9;
             
-            <div class="booking-form-advanced">
-                <!-- Row 1: Name (Full Width) -->
-                <div class="booking-full-width">
-                    <label for="bookName">Name</label>
-                    <input type="text" id="bookName" placeholder="Your full name">
+            /* Typography */
+            --font-main: 'Inter', system-ui, -apple-system, sans-serif;
+            --font-heading: 'Poppins', sans-serif;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        html, body {
+            height: 100%;
+            background: linear-gradient(180deg, #f7fbff 0%, #eef6ff 100%);
+            color: #0f1724;
+            font-family: var(--font-main);
+            line-height: 1.5;
+            padding-top: 80px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 28px;
+            background: var(--primary);
+            color: white;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo {
+            width: 46px;
+            height: 46px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(135deg, var(--primary-light), var(--accent-light));
+            color: white;
+            font-weight: 700;
+            font-size: 22px;
+        }
+        
+        .brand-text {
+            font-family: var(--font-heading);
+        }
+        
+        .brand-text h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .brand-text p {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 2px;
+        }
+        
+        nav {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: background 0.3s;
+        }
+        
+        nav a:hover, nav a.active {
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .nav-cta {
+            background: linear-gradient(90deg, var(--accent-light), var(--accent));
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+        
+        /* Main Content */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 28px 18px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 28px;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .hero-content {
+            padding: 24px;
+        }
+        
+        .hero-content h2 {
+            font-family: var(--font-heading);
+            font-size: 36px;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+        
+        .hero-content p {
+            font-size: 18px;
+            color: var(--muted);
+            margin-bottom: 24px;
+        }
+        
+        .hero-image {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .hero-image img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+        
+        /* Cards & Sections */
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid rgba(10, 42, 99, 0.1);
+        }
+        
+        .section-subtitle {
+            color: var(--muted);
+            margin-bottom: 24px;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        
+        .service-card {
+            background: var(--card);
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(12, 44, 61, 0.12);
+        }
+        
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 16px;
+            font-size: 24px;
+            background: linear-gradient(135deg, rgba(10, 42, 99, 0.1), rgba(14, 165, 166, 0.1));
+            color: var(--primary);
+        }
+        
+        .service-card h3 {
+            font-family: var(--font-heading);
+            font-size: 20px;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+        
+        /* Booking Forms */
+        .booking-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+            margin-bottom: 40px;
+        }
+        
+        .booking-card {
+            background: var(--card);
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--primary);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            font-family: var(--font-main);
+            font-size: 16px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(0, 91, 227, 0.2);
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            font-family: var(--font-main);
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(90deg, var(--primary-light), var(--primary));
+            box-shadow: 0 4px 12px rgba(10, 42, 99, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(10, 42, 99, 0.05);
+        }
+        
+        .btn-full {
+            width: 100%;
+        }
+        
+        .flex-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+        
+        /* Packages Grid */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        
+        .package-card {
+            background: var(--card);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        
+        .package-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .package-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .package-content {
+            padding: 20px;
+        }
+        
+        .package-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+        
+        .package-title {
+            font-family: var(--font-heading);
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .package-price {
+            background: linear-gradient(90deg, #f97316, #fb923c);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 18px;
+        }
+        
+        .package-details {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 40px 28px;
+            margin-top: 60px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        
+        .footer-section h3 {
+            font-family: var(--font-heading);
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 28px;
+            margin-top: 28px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+        
+        /* Modal */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            place-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-family: var(--font-heading);
+            font-size: 24px;
+            color: var(--primary);
+        }
+        
+        .close-modal {
+            background: transparent;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--muted);
+        }
+        
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .text-muted {
+            color: var(--muted);
+        }
+        
+        .mt-1 { margin-top: 8px; }
+        .mt-2 { margin-top: 16px; }
+        .mt-3 { margin-top: 24px; }
+        .mt-4 { margin-top: 32px; }
+        
+        .mb-1 { margin-bottom: 8px; }
+        .mb-2 { margin-bottom: 16px; }
+        .mb-3 { margin-bottom: 24px; }
+        .mb-4 { margin-bottom: 32px; }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                padding: 14px 18px;
+                flex-direction: column;
+                gap: 16px;
+            }
+            
+            nav {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .hero-content h2 {
+                font-size: 28px;
+            }
+            
+            .section-title {
+                font-size: 24px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-content h2 {
+                font-size: 24px;
+            }
+            
+            .btn {
+                padding: 10px 18px;
+                font-size: 15px;
+            }
+            
+            .flex-row {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .flex-row .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="brand">
+            <div class="logo">🛩️ AD</div>
+            <div class="brand-text">
+                <h1>AD Travels and Tours</h1>
+                <p>Your journey, our commitment</p>
+            </div>
+        </div>
+        
+        <nav>
+            <a href="#home" class="active">Home</a>
+            <a href="#flights">Flights</a>
+            <a href="#packages">Packages</a>
+            <a href="#track">Track Flight</a>
+            <a href="#support">Support</a>
+            <a href="#login" class="nav-cta">Login</a>
+        </nav>
+    </header>
+    
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h2>Fly Further, Travel Smarter</h2>
+                <p>Book flights to 120+ global destinations or choose from our curated travel packages. We combine airline reliability with travel agency expertise for your perfect journey.</p>
+                <div class="flex-row">
+                    <a href="#flights" class="btn btn-primary">Book Flight</a>
+                    <a href="#packages" class="btn btn-secondary">View Packages</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=0e1c33d6bcfd6d7f078703ab7c7d0e0f" alt="Airplane flying over mountains">
+            </div>
+        </section>
+        
+        <!-- Services Section -->
+        <section class="mb-4">
+            <h2 class="section-title">Our Services</h2>
+            <p class="section-subtitle">From flights to full vacation planning, we've got you covered</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">✈</div>
+                    <h3>Flight Booking</h3>
+                    <p>Book domestic and international flights with our airline partners. Best price guarantee and flexible options.</p>
                 </div>
                 
-                <!-- Row 2: From / To -->
-                <div>
-                    <label for="bookFrom">From (Origin)</label>
-                    <input type="text" id="bookFrom" placeholder="e.g. JFK">
+                <div class="service-card">
+                    <div class="service-icon">🏨</div>
+                    <h3>Hotel & Stay</h3>
+                    <p>Choose from thousands of hotels, resorts, and vacation rentals worldwide. Best rates guaranteed.</p>
                 </div>
                 
-                <div>
-                    <label for="bookTo">To (Destination)</label>
-                    <input type="text" id="bookTo" placeholder="e.g. DXB">
+                <div class="service-card">
+                    <div class="service-icon">🧳</div>
+                    <h3>Travel Packages</h3>
+                    <p>Curated vacation packages combining flights, hotels, and activities for a hassle-free experience.</p>
                 </div>
-
-                <!-- Row 3: Date / Passengers -->
-                <div>
-                    <label for="bookDate">Departure Date</label>
-                    <div class="date-row">
-                        <input type="date" id="bookDate" style="flex-grow: 1;">
-                        <button id="calendarBtn" class="icon-btn">📅</button>
-                        <div id="calendarPopup" class="calendar-popup hidden" aria-hidden="true"></div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🛡️</div>
+                    <h3>Travel Support</h3>
+                    <p>24/7 customer support, travel insurance, and assistance for a worry-free journey.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Flight Booking Section -->
+        <section id="flights" class="mb-4">
+            <h2 class="section-title">Book Your Flight</h2>
+            <p class="section-subtitle">Search and book flights to destinations worldwide</p>
+            
+            <div class="booking-container">
+                <div class="booking-card">
+                    <h3 class="mb-3">Flight Search</h3>
+                    
+                    <div class="form-group">
+                        <label for="from">From</label>
+                        <input type="text" id="from" class="form-control" placeholder="City or airport code">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="to">To</label>
+                        <input type="text" id="to" class="form-control" placeholder="City or airport code">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="departure">Departure Date</label>
+                        <input type="date" id="departure" class="form-control">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="return">Return Date (Optional)</label>
+                        <input type="date" id="return" class="form-control">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="passengers">Passengers</label>
+                        <select id="passengers" class="form-control">
+                            <option>1 Passenger</option>
+                            <option>2 Passengers</option>
+                            <option>3 Passengers</option>
+                            <option>4 Passengers</option>
+                            <option>5+ Passengers</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="class">Travel Class</label>
+                        <select id="class" class="form-control">
+                            <option>Economy</option>
+                            <option>Premium Economy</option>
+                            <option>Business</option>
+                            <option>First Class</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-primary btn-full mt-2" onclick="searchFlights()">Search Flights</button>
+                    <p id="flightMessage" class="text-muted mt-2"></p>
+                </div>
+                
+                <!-- Flight Tracking Card -->
+                <div class="booking-card" id="track">
+                    <h3 class="mb-3">Track Your Flight</h3>
+                    <p class="text-muted mb-3">Enter your flight number or booking reference to get real-time status</p>
+                    
+                    <div class="form-group">
+                        <label for="flightNumber">Flight Number / Booking Ref</label>
+                        <input type="text" id="flightNumber" class="form-control" placeholder="e.g. AD2025 or SQ82B7">
+                    </div>
+                    
+                    <button class="btn btn-primary btn-full mt-2" onclick="trackFlight()">Track Flight</button>
+                    
+                    <div id="flightResults" class="hidden mt-3">
+                        <h4 class="mb-2">Flight Status</h4>
+                        <div class="form-group">
+                            <div><strong>Flight:</strong> <span id="resultNumber">--</span></div>
+                            <div><strong>Status:</strong> <span id="resultStatus">--</span></div>
+                            <div><strong>From:</strong> <span id="resultOrigin">--</span></div>
+                            <div><strong>To:</strong> <span id="resultDestination">--</span></div>
+                            <div><strong>Departure:</strong> <span id="resultDeparture">--</span></div>
+                            <div><strong>Arrival:</strong> <span id="resultArrival">--</span></div>
+                        </div>
                     </div>
                 </div>
-
-                <div>
-                    <label for="bookPassengers">Passengers</label>
-                    <select id="bookPassengers">
-                        <option>1 Passenger</option>
-                        <option>2 Passengers</option>
-                        <option>3 Passengers</option>
-                        <option>4+ Passengers</option>
-                    </select>
-                </div>
-                
-                <!-- Row 4: Class (Full Width) -->
-                <div class="booking-full-width">
-                    <label for="bookClass">Travel Class</label>
-                    <select id="bookClass">
-                        <option>Economy</option>
-                        <option>Business</option>
-                        <option>First Class</option>
-                    </select>
-                </div>
-                
-                <!-- Row 5: Button (Full Width) -->
-                <div class="booking-full-width">
-                    <button id="bookBtn" class="track-btn">Search Flights 🔍</button>
-                </div>
-
             </div>
-            <p id="bookMsg" class="error" style="margin-top:12px"></p>
+        </section>
+        
+       <!-- Travel Packages Section -->
+<section id="packages" class="mb-4">
+    <h2 class="section-title">Featured Travel Packages</h2>
+    <p class="section-subtitle">Choose between International and National (Nepal) tours</p>
+
+    <!-- Package Filter -->
+    <div class="flex-row mb-3">
+        <button class="btn btn-primary" onclick="filterPackages('international')">🌍 International</button>
+        <button class="btn btn-secondary" onclick="filterPackages('national')">🇳🇵 National (Nepal)</button>
+    </div>
+
+    <div class="packages-grid">
+
+        <!-- ================= INTERNATIONAL PACKAGES ================= -->
+
+        <div class="package-card international-package">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"
+                 class="package-img" alt="Bali">
+            <div class="package-content">
+                <div class="package-header">
+                    <h3 class="package-title">Bali Adventure</h3>
+                    <div class="package-price">$1,299</div>
+                </div>
+                <p class="package-details">7 days — Beaches, culture & adventure</p>
+                <button class="btn btn-primary btn-full" onclick="openBooking('Bali Adventure',1299)">Book Now</button>
+            </div>
         </div>
-    </section>
-</div>
 
-<!-- SUPPORT PAGE CONTENT (from support.html) -->
-<div id="support" class="page-content hidden">
-    <section class="hero">
-        <h1>Customer Support</h1>
-        <p>We are here to help you 24/7</p>
-
-        <div class="card">
-            <label for="supportEmail">Your Email</label>
-            <input type="email" id="supportEmail" placeholder="you@example.com">
-
-            <label for="supportMessage">Message</label>
-            <textarea id="supportMessage" rows="4" placeholder="Describe your issue..."></textarea>
-
-            <button class="track-btn">Submit Request 📩</button>
+        <div class="package-card international-package">
+            <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80"
+                 class="package-img" alt="Swiss Alps">
+            <div class="package-content">
+                <div class="package-header">
+                    <h3 class="package-title">Swiss Alps Escape</h3>
+                    <div class="package-price">$2,450</div>
+                </div>
+                <p class="package-details">8 days — Mountains & luxury chalets</p>
+                <button class="btn btn-primary btn-full" onclick="openBooking('Swiss Alps Escape',2450)">Book Now</button>
+            </div>
         </div>
 
-        <div class="info-support">
-            <p>📞 Telephone: <span>+977 9709956***</span></p>
-            <p>📧 Email: <span>support@ad.com</span></p>
+        <!-- ================= NEPAL (NATIONAL) PACKAGES ================= -->
+
+        <div class="package-card national-package">
+            <img src="https://tse3.mm.bing.net/th/id/OIP.KWzlZv0eG4CoCBaTQJLbTQHaE8?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3"
+                 class="package-img" alt="Kathmandu">
+            <div class="package-content">
+                <div class="package-header">
+                    <h3 class="package-title">Kathmandu Heritage Tour</h3>
+                    <div class="package-price">$799</div>
+                </div>
+                <p class="package-details">5 days — Temples & cultural heritage</p>
+                <button class="btn btn-primary btn-full" onclick="openBooking('Kathmandu Heritage Tour',799)">Book Now</button>
+            </div>
         </div>
-    </section>
-</div>
 
-<footer>© 2025 AD Airlines — All Rights Reserved</footer>
+        <div class="package-card national-package">
+            <img src="data:image/webp;base64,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"
+                 class="package-img" alt="Pokhara">
+            <div class="package-content">
+                <div class="package-header">
+                    <h3 class="package-title">Pokhara Lakeside Retreat</h3>
+                    <div class="package-price">$699</div>
+                </div>
+                <p class="package-details">4 days — Phewa Lake & mountain views</p>
+                <button class="btn btn-primary btn-full" onclick="openBooking('Pokhara Lakeside Retreat',699)">Book Now</button>
+            </div>
+        </div>
 
-<!-- MERGED JAVASCRIPT BLOCK -->
-<script>
-document.addEventListener('DOMContentLoaded', function(){
-    // --- 1. SINGLE-PAGE NAVIGATION LOGIC ---
-    const navLinks = document.querySelectorAll('.nav-link-item');
-    const pageSections = document.querySelectorAll('.page-content');
+        <div class="package-card national-package">
+            <img src="data:image/webp;base64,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"
+                 class="package-img" alt="Chitwan">
+            <div class="package-content">
+                <div class="package-header">
+                    <h3 class="package-title">Chitwan Wildlife Safari</h3>
+                    <div class="package-price">$899</div>
+                </div>
+                <p class="package-details">6 days — Jungle safari & wildlife</p>
+                <button class="btn btn-primary btn-full" onclick="openBooking('Chitwan Wildlife Safari',899)">Book Now</button>
+            </div>
+        </div>
 
-    // Function to show a specific page and update the active nav link
-    window.showPage = function(targetId) {
-        // Hide all page sections
-        pageSections.forEach(section => {
-            section.classList.add('hidden');
-        });
+        <div class="package-card national-package">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.j6mwNlTAKp032s851CvoOAHaFF?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3"
+                 class="package-img" alt="Lumbini">
+            <div class="package-content">
+                <div class="package-header">
+                    <h3 class="package-title">Lumbini Pilgrimage</h3>
+                    <div class="package-price">$649</div>
+                </div>
+                <p class="package-details">3 days — Birthplace of Lord Buddha</p>
+                <button class="btn btn-primary btn-full" onclick="openBooking('Lumbini Pilgrimage',649)">Book Now</button>
+            </div>
+        </div>
 
-        // Show the target section
-        const targetSection = document.querySelector(targetId);
-        if (targetSection) {
-            targetSection.classList.remove('hidden');
-            window.scrollTo(0, 0); // Scroll to top of the new page
-        }
+    </div>
+</section>
 
-        // Update active link in navbar
-        navLinks.forEach(link => link.classList.remove('active'));
-        const activeLink = document.querySelector(`.nav-link-item[href="${targetId}"]`);
-        if (activeLink) {
-            activeLink.classList.add('active');
-        }
-    }
-
-    // Set up click listeners for navigation links
-    navLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-            const targetId = link.getAttribute('href');
-            if (targetId.startsWith('#')) {
+        
+        <!-- Support Section -->
+        <section id="support" class="mb-4">
+            <h2 class="section-title">Customer Support</h2>
+            <p class="section-subtitle">We're here to help 24/7</p>
+            
+            <div class="booking-card">
+                <div class="form-group">
+                    <label for="supportName">Name</label>
+                    <input type="text" id="supportName" class="form-control" placeholder="Your name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="supportEmail">Email</label>
+                    <input type="email" id="supportEmail" class="form-control" placeholder="you@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="supportMessage">How can we help?</label>
+                    <textarea id="supportMessage" class="form-control" rows="4" placeholder="Describe your issue or question..."></textarea>
+                </div>
+                
+                <button class="btn btn-primary" onclick="submitSupport()">Submit Request</button>
+                <p id="supportMessageText" class="text-muted mt-2"></p>
+                
+                <div class="mt-4">
+                    <p><strong>📞 Telephone:</strong> +977 970995686*</p>
+                    <p><strong>📧 Email:</strong> info@adtravelsandtours.example</p>
+                    <p><strong>🕒 Hours:</strong> 24/7 customer support</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>AD Travels and Tours</h3>
+                <p>Your trusted partner for flights and travel experiences worldwide.</p>
+                <p>✈️ 120+ Destinations</p>
+                <p>⭐ 4.8/5 Customer Rating</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#flights">Book Flight</a></li>
+                    <li><a href="#packages">Travel Packages</a></li>
+                    <li><a href="#track">Track Flight</a></li>
+                    <li><a href="#support">Support</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <ul class="footer-links">
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms of Service</a></li>
+                    <li><a href="#cookies">Cookie Policy</a></li>
+                    <li><a href="#refunds">Refund Policy</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>AD Travels and Tours</p>
+                <p>The Streets</p>
+                <p>Shivachowk, Kathmandu</p>
+                <p>contact@adtravelsandtours.example</p>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            © <span id="currentYear"></span> AD Travels and Tours. All rights reserved.
+        </div>
+    </footer>
+    
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Complete Your Booking</h3>
+                <button class="close-modal" onclick="closeModal()">×</button>
+            </div>
+            
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="bookingName">Full Name</label>
+                    <input type="text" id="bookingName" class="form-control" required placeholder="Jane Doe">
+                </div>
+                
+                <div class="form-group">
+                    <label for="bookingEmail">Email Address</label>
+                    <input type="email" id="bookingEmail" class="form-control" required placeholder="you@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="bookingPhone">Phone Number</label>
+                    <input type="tel" id="bookingPhone" class="form-control" placeholder="+1 (555) 123-4567">
+                </div>
+                
+                <div class="form-group">
+                    <label for="bookingTravelers">Number of Travelers</label>
+                    <select id="bookingTravelers" class="form-control">
+                        <option>1</option>
+                        <option>2</option>
+                        <option>3</option>
+                        <option>4</option>
+                        <option>5+</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <p><strong>Booking:</strong> <span id="modalPackageName"></span></p>
+                    <p><strong>Total Price:</strong> $<span id="modalPackagePrice"></span></p>
+                </div>
+                
+                <div class="flex-row mt-3">
+                    <button type="submit" class="btn btn-primary">Confirm Booking</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                </div>
+                
+                <p id="bookingConfirmation" class="text-muted mt-2"></p>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Login to Your Account</h3>
+                <button class="close-modal" onclick="closeLoginModal()">×</button>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail" class="form-control" required placeholder="you@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" class="form-control" required placeholder="Your password">
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-full">Login</button>
+                
+                <p class="text-center mt-2">
+                    <a href="#forgot" onclick="alert('Password reset link sent to your email (demo)')">Forgot password?</a>
+                </p>
+                
+                <p class="text-center mt-3">
+                    Don't have an account? <a href="#register" onclick="alert('Registration feature coming soon!')">Sign up</a>
+                </p>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current year in footer
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            
+            // Set today's date as default for flight search
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('departure').value = today;
+            
+            // Add next week as return date
+            const nextWeek = new Date();
+            nextWeek.setDate(nextWeek.getDate() + 7);
+            document.getElementById('return').value = nextWeek.toISOString().split('T')[0];
+            
+            // Setup login link
+            document.querySelector('a[href="#login"]').addEventListener('click', function(e) {
                 e.preventDefault();
-                showPage(targetId);
+                openLoginModal();
+            });
+            
+            // Setup form submissions
+            document.getElementById('bookingForm').addEventListener('submit', submitBooking);
+            document.getElementById('loginForm').addEventListener('submit', submitLogin);
+        });
+        
+        // Navigation
+        function navigateTo(sectionId) {
+            document.querySelectorAll('nav a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            document.querySelector(`nav a[href="${sectionId}"]`).classList.add('active');
+            
+            const element = document.querySelector(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+        
+        // Flight search function
+        function searchFlights() {
+            const from = document.getElementById('from').value.trim();
+            const to = document.getElementById('to').value.trim();
+            const departure = document.getElementById('departure').value;
+            const passengers = document.getElementById('passengers').value;
+            
+            if (!from || !to || !departure) {
+                document.getElementById('flightMessage').textContent = 'Please fill in all required fields.';
+                document.getElementById('flightMessage').style.color = 'var(--error)';
+                return;
+            }
+            
+            document.getElementById('flightMessage').textContent = 'Searching for flights...';
+            document.getElementById('flightMessage').style.color = 'var(--primary)';
+            
+            // Simulate API call
+            setTimeout(() => {
+                const ref = 'AD' + Date.now().toString().slice(-6);
+                document.getElementById('flightMessage').innerHTML = 
+                    `✅ Found flights from ${from.toUpperCase()} to ${to.toUpperCase()}.<br>
+                    <strong>Search Reference:</strong> ${ref}`;
+                
+                // Show booking button
+                const bookBtn = document.createElement('button');
+                bookBtn.className = 'btn btn-primary mt-2';
+                bookBtn.textContent = 'View Flight Options';
+                bookBtn.onclick = function() {
+                    alert('Flight selection feature would open here with real flight data.');
+                };
+                
+                document.getElementById('flightMessage').appendChild(bookBtn);
+            }, 1000);
+        }
+        
+        // Flight tracking function
+        function trackFlight() {
+            const flightNumber = document.getElementById('flightNumber').value.trim().toUpperCase();
+            
+            if (!flightNumber) {
+                alert('Please enter a flight number or booking reference.');
+                return;
+            }
+            
+            // Show loading state
+            document.getElementById('flightResults').classList.add('hidden');
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Mock flight data
+                const mockFlights = {
+                    'AD2025': {
+                        number: 'AD 2025',
+                        status: 'On Time',
+                        origin: 'JFK — New York',
+                        destination: 'LHR — London',
+                        departure: '09:30 AM',
+                        arrival: '10:45 PM'
+                    },
+                    'AD1234': {
+                        number: 'AD 1234',
+                        status: 'Boarding',
+                        origin: 'LAX — Los Angeles',
+                        destination: 'DXB — Dubai',
+                        departure: '02:15 PM',
+                        arrival: '04:30 AM (+1)'
+                    },
+                    'SQ82B7': {
+                        number: 'AD 3478',
+                        status: 'In Flight',
+                        origin: 'SFO — San Francisco',
+                        destination: 'CDG — Paris',
+                        departure: '08:00 AM',
+                        arrival: '11:20 PM'
+                    }
+                };
+                
+                let flightData;
+                
+                // Check for exact match
+                if (mockFlights[flightNumber]) {
+                    flightData = mockFlights[flightNumber];
+                } else {
+                    // Generate mock data for any other flight number
+                    const cities = [
+                        {origin: 'JFK — New York', dest: 'LAX — Los Angeles'},
+                        {origin: 'LHR — London', dest: 'DXB — Dubai'},
+                        {origin: 'CDG — Paris', dest: 'FRA — Frankfurt'},
+                        {origin: 'SYD — Sydney', dest: 'SIN — Singapore'}
+                    ];
+                    const randomCity = cities[Math.floor(Math.random() * cities.length)];
+                    
+                    const statuses = ['On Time', 'Boarding', 'In Flight', 'Delayed 30 min'];
+                    
+                    flightData = {
+                        number: flightNumber,
+                        status: statuses[Math.floor(Math.random() * statuses.length)],
+                        origin: randomCity.origin,
+                        destination: randomCity.dest,
+                        departure: `${Math.floor(Math.random() * 12) + 1}:${Math.floor(Math.random() * 60).toString().padStart(2, '0')} ${Math.random() > 0.5 ? 'AM' : 'PM'}`,
+                        arrival: `${Math.floor(Math.random() * 12) + 1}:${Math.floor(Math.random() * 60).toString().padStart(2, '0')} ${Math.random() > 0.5 ? 'AM' : 'PM'}`
+                    };
+                }
+                
+                // Update UI with flight data
+                document.getElementById('resultNumber').textContent = flightData.number;
+                document.getElementById('resultStatus').textContent = flightData.status;
+                document.getElementById('resultOrigin').textContent = flightData.origin;
+                document.getElementById('resultDestination').textContent = flightData.destination;
+                document.getElementById('resultDeparture').textContent = flightData.departure;
+                document.getElementById('resultArrival').textContent = flightData.arrival;
+                
+                // Show results
+                document.getElementById('flightResults').classList.remove('hidden');
+                
+                // Color code status
+                const statusElement = document.getElementById('resultStatus');
+                if (flightData.status.includes('Delayed')) {
+                    statusElement.style.color = 'var(--error)';
+                } else if (flightData.status.includes('On Time')) {
+                    statusElement.style.color = 'var(--success)';
+                } else {
+                    statusElement.style.color = 'var(--primary)';
+                }
+            }, 800);
+        }
+        
+        // Package booking
+        let currentPackage = null;
+        
+        function openBooking(packageName, packagePrice) {
+            currentPackage = { name: packageName, price: packagePrice };
+            
+            document.getElementById('modalPackageName').textContent = packageName;
+            document.getElementById('modalPackagePrice').textContent = packagePrice;
+            
+            // Reset form
+            document.getElementById('bookingForm').reset();
+            document.getElementById('bookingConfirmation').textContent = '';
+            
+            // Show modal
+            document.getElementById('bookingModal').style.display = 'grid';
+        }
+        
+        function closeModal() {
+            document.getElementById('bookingModal').style.display = 'none';
+            currentPackage = null;
+        }
+        
+        function submitBooking(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('bookingName').value.trim();
+            const email = document.getElementById('bookingEmail').value.trim();
+            const travelers = document.getElementById('bookingTravelers').value;
+            
+            if (!name || !email) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+            
+            // Show confirmation
+            const confirmation = document.getElementById('bookingConfirmation');
+            confirmation.textContent = `✅ Thank you ${name}! Your booking for ${currentPackage.name} has been confirmed. A confirmation email has been sent to ${email}.`;
+            confirmation.style.color = 'var(--success)';
+            
+            // Clear form after delay and close modal
+            setTimeout(() => {
+                closeModal();
+            }, 3000);
+        }
+        
+        // Support request
+        function submitSupport() {
+            const name = document.getElementById('supportName').value.trim();
+            const email = document.getElementById('supportEmail').value.trim();
+            const message = document.getElementById('supportMessage').value.trim();
+            
+            if (!name || !email || !message) {
+                document.getElementById('supportMessageText').textContent = 'Please fill in all fields.';
+                document.getElementById('supportMessageText').style.color = 'var(--error)';
+                return;
+            }
+            
+            document.getElementById('supportMessageText').textContent = '✅ Thank you! Your support request has been submitted. We\'ll respond within 24 hours.';
+            document.getElementById('supportMessageText').style.color = 'var(--success)';
+            
+            // Clear form
+            setTimeout(() => {
+                document.getElementById('supportName').value = '';
+                document.getElementById('supportEmail').value = '';
+                document.getElementById('supportMessage').value = '';
+                document.getElementById('supportMessageText').textContent = '';
+            }, 3000);
+        }
+        
+        // Login functionality
+        function openLoginModal() {
+            document.getElementById('loginForm').reset();
+            document.getElementById('loginModal').style.display = 'grid';
+        }
+        
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+        }
+        
+        function submitLogin(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            
+            if (!email || !password) {
+                alert('Please enter both email and password.');
+                return;
+            }
+            
+            // Simulate login process
+            setTimeout(() => {
+                alert(`Welcome back! Login successful for ${email}.\n\n(In a real application, this would redirect to your account dashboard.)`);
+                closeLoginModal();
+            }, 800);
+        }
+        
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        };
+        
+        // Keyboard support - close modals with ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeModal();
+                closeLoginModal();
             }
         });
-    });
+        function filterPackages(type) {
+    const international = document.querySelectorAll('.international-package');
+    const national = document.querySelectorAll('.national-package');
 
-    // Handle initial load based on URL hash or default to #home
-    const initialHash = window.location.hash || '#home';
-    showPage(initialHash);
-
-
-    // --- 2. INTERACTIVE.JS CONTENT (MOCK FUNCTIONS AND CALENDAR) ---
-
-    // trackFlight used by inline onclick in airline.html
-    window.trackFlight = function(){
-      const ticketEl = document.getElementById('ticketNumber');
-      const error = document.getElementById('errorMsg');
-      const results = document.getElementById('results');
-      const ticket = ticketEl ? ticketEl.value.trim() : '';
-      if(!ticket || ticket.length < 3){
-        if(error) error.textContent = 'Please enter a valid code (min 3 chars).';
-        if(results) results.classList.add('hidden');
-        return;
-      }
-      if(error) error.textContent = '';
-
-      // show temporary loading state on the button
-      const btn = document.getElementById('airlineTrackBtn') || document.querySelector('button[onclick="trackFlight()"]');
-      const originalHtml = btn ? btn.innerHTML : null;
-      if(btn){ btn.disabled = true; btn.innerHTML = '<span>Checking...</span> <i class="plane-icon">✈</i>'; }
-
-      // simulate network work then populate results
-      setTimeout(function(){
-        if(btn){ btn.disabled = false; if(originalHtml) btn.innerHTML = originalHtml; }
-
-        // fill the results with friendly mock values
-        const up = ticket.toUpperCase();
-        document.getElementById('resultNumber').textContent = up;
-        document.getElementById('resultStatus').textContent = 'On Time';
-        document.getElementById('resultOrigin').textContent = 'JFK — New York';
-        document.getElementById('resultDestination').textContent = 'LHR — London';
-        document.getElementById('resultDeparture').textContent = '09:30 AM';
-        document.getElementById('resultAircraft').textContent = 'Boeing 777-300ER';
-
-        if(results) {
-          results.classList.remove('hidden');
-          // results.scrollIntoView({behavior:'smooth'}); // Keep commented to avoid jumping on initial render if any
-        }
-      }, 700);
-    };
-
-    // Booking mock handler for book.html
-    const bookBtn = document.getElementById('bookBtn');
-    if(bookBtn){
-      bookBtn.addEventListener('click', function(){
-        const name = document.getElementById('bookName')?.value.trim();
-        const from = document.getElementById('bookFrom')?.value.trim();
-        const to = document.getElementById('bookTo')?.value.trim();
-        const date = document.getElementById('bookDate')?.value;
-        const cls = document.getElementById('bookClass')?.value;
-        const msg = document.getElementById('bookMsg');
-
-        if(!name || !from || !to || !date){
-          if(msg){ msg.textContent = 'Please fill all required fields.'; msg.style.color = '#d9534f'; }
-          return;
-        }
-
-        if(msg){ msg.style.color = '#005be3'; msg.textContent = 'Searching flights...'; }
-        bookBtn.disabled = true;
-        bookBtn.innerHTML = 'Searching... 🔎';
-
-        setTimeout(function(){
-          const ref = 'BK' + Date.now().toString(36).slice(-6).toUpperCase();
-          if(msg) msg.textContent = `Success! Found mock flights. Your search reference is ${ref}.`;
-          bookBtn.disabled = false;
-          bookBtn.innerHTML = 'Search Flights 🔍';
-        }, 900);
-      });
+    if (type === 'international') {
+        international.forEach(p => p.style.display = 'block');
+        national.forEach(p => p.style.display = 'none');
+    } else {
+        international.forEach(p => p.style.display = 'none');
+        national.forEach(p => p.style.display = 'block');
     }
+}
 
-    // Calendar popup for book.html
-    const calendarBtn = document.getElementById('calendarBtn');
-    const calendarPopup = document.getElementById('calendarPopup');
-    const bookDate = document.getElementById('bookDate');
-
-    if(calendarBtn && calendarPopup && bookDate){
-      let current = new Date();
-      let viewMonth = current.getMonth();
-      let viewYear = current.getFullYear();
-
-      function pad(n){ return n < 10 ? '0'+n : ''+n; }
-      function formatISO(y,m,d){ return `${y}-${pad(m+1)}-${pad(d)}`; }
-
-      function renderCalendar(month, year){
-        calendarPopup.innerHTML = '';
-        const header = document.createElement('div'); header.className = 'cal-header';
-        const prev = document.createElement('button'); prev.className='cal-nav'; prev.textContent='◀';
-        const next = document.createElement('button'); next.className='cal-nav'; next.textContent='▶';
-        const title = document.createElement('div'); title.className='cal-title'; title.textContent = new Date(year,month).toLocaleString(undefined,{month:'long',year:'numeric'});
-        header.appendChild(prev); header.appendChild(title); header.appendChild(next);
-        calendarPopup.appendChild(header);
-
-        const daysRow = document.createElement('div'); daysRow.className='cal-weekdays';
-        ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach(d=>{ const el=document.createElement('div'); el.textContent=d; daysRow.appendChild(el); });
-        calendarPopup.appendChild(daysRow);
-
-        const grid = document.createElement('div'); grid.className='cal-grid';
-        const firstDay = new Date(year,month,1).getDay();
-        const daysInMonth = new Date(year, month+1, 0).getDate();
-
-        for(let i=0;i<firstDay;i++){ const cell=document.createElement('div'); cell.className='cal-cell empty'; grid.appendChild(cell); }
-        for(let d=1; d<=daysInMonth; d++){
-          const cell = document.createElement('button'); cell.className='cal-cell day'; cell.textContent = d;
-          cell.addEventListener('click', ()=>{
-            bookDate.value = formatISO(year, month, d);
-            calendarPopup.classList.add('hidden');
-          });
-          grid.appendChild(cell);
-        }
-        calendarPopup.appendChild(grid);
-
-        prev.addEventListener('click', ()=>{ viewMonth--; if(viewMonth<0){ viewMonth=11; viewYear--; } renderCalendar(viewMonth, viewYear); });
-        next.addEventListener('click', ()=>{ viewMonth++; if(viewMonth>11){ viewMonth=0; viewYear++; } renderCalendar(viewMonth, viewYear); });
-      }
-
-      calendarBtn.addEventListener('click', (e)=>{
-        e.stopPropagation();
-        if(calendarPopup.classList.contains('hidden')){
-          // Render calendar for the current month/year
-          current = new Date(bookDate.value || Date.now());
-          viewMonth = current.getMonth();
-          viewYear = current.getFullYear();
-
-          renderCalendar(viewMonth, viewYear);
-          calendarPopup.classList.remove('hidden');
-        } else {
-          calendarPopup.classList.add('hidden');
-        }
-      });
-
-      // close when clicking outside
-      document.addEventListener('click', (e)=>{
-        if(!calendarPopup.contains(e.target) && e.target !== calendarBtn && e.target !== bookDate){
-          calendarPopup.classList.add('hidden');
-        }
-      });
-    }
+// Default view
+document.addEventListener('DOMContentLoaded', () => {
+    filterPackages('international');
 });
-</script>
+
+    </script>
 </body>
 </html>
